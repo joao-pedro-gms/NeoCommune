@@ -1,0 +1,41 @@
+# Java / Maven / Spring Boot
+backend/target/
+backend/*.jar
+backend/*.war
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/.idea/
+backend/.eclipse/
+backend/.vscode/
+backend/*.log
+backend/logs/
+
+# React / Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.npm/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Variáveis de Ambiente
+.env
+.env.local
+
+# Docker e Arquivos de Sistema
+docker-data/
+postgres_data/
+rabbitmq_data/
+redis_data/
+.DS_Store
+Thumbs.db
+
+# Ambientes Virtuais de Python (caso ainda existam scripts locais de extração)
+venv/
+__pycache__/
+
+# Documentos em texto (opcional, caso queira ignorar os parses gerados no processo anterior)
+*.pdf.txt
+*.docx.txt
