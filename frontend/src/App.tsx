@@ -20,7 +20,7 @@ function App() {
   useEffect(() => {
     // Configurar WebSocket com STOMP
     const client = new Client({
-      brokerURL: 'ws://localhost:8080/ws-y2k/websocket',
+      brokerURL: import.meta.env.VITE_WS_URL || 'ws://localhost:8080/ws-y2k/websocket',
       reconnectDelay: 5000,
       onConnect: () => {
         console.log('Conectado ao WebSocket! Y2K Vibes no ar!');
@@ -42,7 +42,7 @@ function App() {
   const publicarPost = async () => {
     if (!titulo || !conteudo) return;
     try {
-      await axios.post('http://localhost:8080/api/posts', {
+      await axios.post(import.meta.env.VITE_API_URL || 'http://localhost:8080/api/posts', {
         titulo,
         conteudo,
         autor: 'Usuário Y2K',

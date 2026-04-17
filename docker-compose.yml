@@ -1,15 +1,13 @@
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
     container_name: y2k-postgres
     environment:
-      POSTGRES_DB: y2k_social
-      POSTGRES_USER: y2k_user
-      POSTGRES_PASSWORD: y2k_password
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
@@ -18,11 +16,11 @@ services:
     image: rabbitmq:3-management-alpine
     container_name: y2k-rabbitmq
     environment:
-      RABBITMQ_DEFAULT_USER: y2k_mq
-      RABBITMQ_DEFAULT_PASS: y2k_mq_pass
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     ports:
-      - "5672:5672"   # porta amqp
-      - "15672:15672" # porta de management (ui)
+      - "${RABBITMQ_AMQP_PORT}:5672"   # porta amqp
+      - "${RABBITMQ_MANAGEMENT_PORT}:15672" # porta de management (ui)
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
     restart: unless-stopped
@@ -31,7 +29,7 @@ services:
     image: redis:7-alpine
     container_name: y2k-redis
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT}:6379"
     volumes:
       - redis_data:/data
     restart: unless-stopped
